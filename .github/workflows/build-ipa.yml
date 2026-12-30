@@ -30,6 +30,13 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             build
 
+      - name: Inject entitlements (ad-hoc sign)
+        run: |
+          APP=build/Build/Products/Release-iphoneos/ScreenTimeEditor.app
+          codesign --force --sign - --timestamp=none \
+            --entitlements ScreenTimeEditor.entitlements "$APP"
+          codesign -d --entitlements - "$APP" 2>&1 | head -40
+
       - name: Package IPA
         run: |
           mkdir -p Payload
