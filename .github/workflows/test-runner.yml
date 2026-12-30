@@ -1,0 +1,11 @@
+
+name: runner test
+on: workflow_dispatch
+jobs:
+  t:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-15, macos-14]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo hello ${{ matrix.os }}
