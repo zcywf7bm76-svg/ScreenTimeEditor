@@ -135,6 +135,9 @@ final class DiagViewController: UIViewController {
             L.append("")
             L.append("== 进程 ==")
             L.append("ScreenTimeAgent 在跑：\(ProcUtil.alive(named: "ScreenTimeAgent") ? "是" : "否")")
+        } else {
+            L.append("")
+            L.append(contentsOf: Probe.report())
         }
 
         report = L.joined(separator: "\n")
